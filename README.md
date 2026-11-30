@@ -41,6 +41,9 @@ OR
 	rm cryptocurrency_ePiframe.zip
 	```
 
+With the ePiframe DEB package the plugins folder is */var/lib/epiframe/plugins* (owned by the `epiframe` user:
+`cd /var/lib/epiframe/plugins` and `sudo -u epiframe git clone ...`).
+
 ## Configuration
 
 * Configure with the file [*config.cfg*](https://github.com/MikeGawi/cryptocurrency_ePiframe/blob/master/config.cfg) inside *ePiframe_path/plugins/cryptocurrency_ePiframe*
@@ -49,7 +52,8 @@ OR
 
 * In ePiframe WebUI (if enabled) under *Plugins - Cryptocurrency*
 
-Check the configuration with `./ePiframe.py check-config` (in the ePiframe folder).
+Check the configuration with `epiframe check-config` and restart the ePiframe service (*Tools - Restart Service*
+in the WebUI or `sudo systemctl restart ePiframe`) to see the plugin in the WebUI.
 
 The plugin folder name must stay a valid Python name (letters, digits, `_`), e.g. `cryptocurrency_ePiframe`: ePiframe
 skips plugins in folders with dashes or dots.
