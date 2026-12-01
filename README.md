@@ -9,6 +9,17 @@ This plugin has been created with [ePiframe_plugin](https://github.com/MikeGawi/
 It uses free [CoinGecko Crypto API](https://www.coingecko.com/en/api).
 
 
+## Requirements
+
+* [ePiframe](https://github.com/MikeGawi/ePiframe) 2.0 or newer (Plugin API v2). For ePiframe 1.x use the version
+  of this plugin from before ePiframe 2.0.
+
+## How it works
+
+* The price comes from the free CoinGecko API on every photo change (mind its rate limits with short intervals).
+* Without network or price data the photo is shown without the price (a warning is logged).
+* The text uses the font of ePiframe's weather stamp; position, size and color are configurable.
+
 ## Installation
 
 On working ePiframe:
@@ -30,10 +41,19 @@ OR
 	rm cryptocurrency_ePiframe.zip
 	```
 
+With the ePiframe DEB package the plugins folder is */var/lib/epiframe/plugins* (owned by the `epiframe` user:
+`cd /var/lib/epiframe/plugins` and `sudo -u epiframe git clone ...`).
+
 ## Configuration
 
 * Configure with the file [*config.cfg*](https://github.com/MikeGawi/cryptocurrency_ePiframe/blob/master/config.cfg) inside *ePiframe_path/plugins/cryptocurrency_ePiframe*
 
 OR
 
-* In ePiframe WebUI (if enabled) under *Plugins - cryptocurrency_ePiframe*
+* In ePiframe WebUI (if enabled) under *Plugins - Cryptocurrency*
+
+Check the configuration with `epiframe check-config` and restart the ePiframe service (*Tools - Restart Service*
+in the WebUI or `sudo systemctl restart ePiframe`) to see the plugin in the WebUI.
+
+The plugin folder name must stay a valid Python name (letters, digits, `_`), e.g. `cryptocurrency_ePiframe`: ePiframe
+skips plugins in folders with dashes or dots.
