@@ -101,7 +101,7 @@ class Plugin(PluginBase):
         with Image.open(photo.path) as source:
             image = source.copy()
         image = self.upright(image, photo, back=False)
-        self.draw(image, text)
+        self.draw(image, text, safe_area(photo, image.size))
         self.upright(image, photo, back=True).save(photo.path)
 
     @staticmethod
@@ -114,7 +114,9 @@ class Plugin(PluginBase):
             Image.Transpose.ROTATE_90 if turn_left else Image.Transpose.ROTATE_270
         )
 
-    def draw(self, image: Image.Image, text: str) -> None:
+    def draw(
+        self, image: Image.Image, text: str, area: tuple[int, int, int, int]
+    ) -> None:
         size = self.config.getint("font")
         position = self.config.getint("position")
         color = self.config.get("font_color")
@@ -122,8 +124,9 @@ class Plugin(PluginBase):
         draw = ImageDraw.Draw(image)
         font = ImageFont.truetype(str(TEXT_FONT), size)
         width = draw.textlength(text, font=font)
-        x = image.width - width - MARGIN if position in (1, 3) else MARGIN
-        y = image.height - MARGIN - size if position in (2, 3) else MARGIN
+        left, top, right, bottom = area
+        x = right - width - MARGIN if position in (1, 3) else left + MARGIN
+        y = bottom - MARGIN - size if position in (2, 3) else top + MARGIN
         draw.text(
             (x, y),
             text,
@@ -133,3 +136,10 @@ class Plugin(PluginBase):
             stroke_width=STROKE_WIDTH,
             stroke_fill=ImageColor.getcolor(outline, image.mode),
         )
+
+
+def safe_area(photo: PhotoFile, size: tuple[int, int]) -> tuple[int, int, int, int]:
+    """(left, top, right, bottom) of the upright photo of ``size`` that the frame's
+    mount doesn't hide: the safe margins of ePiframe 2.2+, the whole photo before."""
+    margins = getattr(photo, "margins", None)
+    return margins.bounds(size) if margins is not None else (0, 0, *size)
