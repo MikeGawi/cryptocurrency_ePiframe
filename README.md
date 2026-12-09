@@ -19,6 +19,7 @@ It uses free [CoinGecko Crypto API](https://www.coingecko.com/en/api).
 * The price comes from the free CoinGecko API on every photo change (mind its rate limits with short intervals).
 * Without network or price data the photo is shown without the price (a warning is logged).
 * The text uses the font of ePiframe's weather stamp; position, size and color are configurable.
+* With ePiframe 2.2 or newer the text stays inside the display safe margins (*Settings → Display → Calibrate display margins*), away from the edges a frame's mount hides.
 
 ## Installation
 
