@@ -1,7 +1,7 @@
 [General]
 
-# Set 1 to enable plugin, 0 to disable.
-# Default: 0 (disabled)
+# Enable the plugin.
+# Default: 0 (off)
 is_enabled=0
 
 # Cryptocurrency name that can be found
@@ -16,7 +16,7 @@ cryptocurrency=bitcoin
 target_currency=usd
 
 # Show the price change percentage in 24h with + and -.
-# Default: 1 (enabled)
+# Default: 1 (on)
 show_percentage=1
 
 # Currency information position.
