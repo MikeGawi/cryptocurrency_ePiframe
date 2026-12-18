@@ -1,0 +1,44 @@
+# Tool settings only: the plugin runs in the ePiframe environment, the tests too
+# (uv run --project <ePiframe> ...: see README.md "Development").
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "C90", "UP", "B", "SIM", "PL", "RUF", "PT", "S"]
+ignore = [
+    "PLR2004", # magic values in comparisons
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.isort]
+known-first-party = ["epiframe", "cryptocurrency_ePiframe"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR0913"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+# the name of the plugin folder on the frame: the tests import the plugin so
+epiframe_plugin = "cryptocurrency_ePiframe"
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+# lines and branches covered by the tests, in percent
+fail_under = 80
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:"]

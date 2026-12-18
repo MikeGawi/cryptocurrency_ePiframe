@@ -4,3 +4,8 @@ __pycache__/
 *.png
 *.webp
 /.idea/*
+
+# reports of the tests
+.coverage
+coverage.xml
+junit.xml
