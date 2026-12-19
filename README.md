@@ -1,6 +1,6 @@
-<img align="right" src="https://github.com/MikeGawi/cryptocurrency_ePiframe/blob/master/assets/curr.gif" width="400">
-
 # Cryptocurrency_ePiframe
+
+<img align="right" src="https://github.com/MikeGawi/cryptocurrency_ePiframe/blob/master/assets/curr.gif" width="400">
 
 <img src="https://raw.githubusercontent.com/MikeGawi/cryptocurrency_ePiframe/badges/tests.svg" alt="tests"> <img src="https://raw.githubusercontent.com/MikeGawi/cryptocurrency_ePiframe/badges/coverage.svg" alt="coverage"> <img src="https://raw.githubusercontent.com/MikeGawi/cryptocurrency_ePiframe/badges/ruff.svg" alt="ruff"> <img src="https://raw.githubusercontent.com/MikeGawi/cryptocurrency_ePiframe/badges/mypy.svg" alt="mypy"> <img src="https://raw.githubusercontent.com/MikeGawi/cryptocurrency_ePiframe/badges/epiframe.svg" alt="ePiframe">
 
@@ -10,6 +10,7 @@ This plugin has been created with [ePiframe_plugin](https://github.com/MikeGawi/
 
 It uses free [CoinGecko Crypto API](https://www.coingecko.com/en/api).
 
+<br clear="right">
 
 ## Requirements
 
